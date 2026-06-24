@@ -1,0 +1,13 @@
+---
+- name: Check uptime on all servers
+  hosts: all
+  gather_facts: no
+
+  tasks:
+    - name: Get uptime
+      command: uptime
+      register: uptime_output
+
+    - name: Display uptime
+      debug:
+        var: uptime_output.stdout
